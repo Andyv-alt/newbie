@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saludo de Inicio</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #0f172a, #1d4ed8);
+        font-family: Arial, sans-serif;
+        color: white;
+      }
+
+      .card {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 18px;
+        padding: 40px 60px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(8px);
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+
+      p {
+        font-size: 1.1rem;
+        margin: 8px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1 id="saludo">Cargando...</h1>
+      <p id="mensaje">Preparando tu bienvenida...</p>
+    </div>
+
+    <script>
+      const saludoEl = document.getElementById('saludo');
+      const mensajeEl = document.getElementById('mensaje');
+
+      const hora = new Date().getHours();
+      let saludo = '¡Hola!';
+
+      if (hora >= 5 && hora < 12) {
+        saludo = '¡Buenos días!';
+      } else if (hora >= 12 && hora < 18) {
+        saludo = '¡Buenas tardes!';
+      } else {
+        saludo = '¡Buenas noches!';
+      }
+
+      saludoEl.textContent = saludo;
+      mensajeEl.textContent = 'Bienvenido a tu inicio. Hoy es ' + new Date().toLocaleDateString('es-ES', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      }) + '.';
+    </script>
+  </body>
+</html>
